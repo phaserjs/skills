@@ -10,7 +10,7 @@
     "plugins": [
         {
             "name": "phaser",
-            "description": "Agent skills for making games with Phaser 4: the exact API names, the traps, and the Phaser 3 habits which break Phaser 4 code, for each part of the engine.",
+            "description": "Agent skills for making games with Phaser 4. They give your agent the exact Phaser 4 API names for each part of the engine, and warn it off the Phaser 3 habits that break Phaser 4 code.",
             "source": "./",
             "homepage": "https://github.com/phaserjs/skills",
             "repository": "https://github.com/phaserjs/skills",

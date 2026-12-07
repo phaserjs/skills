@@ -1,24 +1,30 @@
 # Phaser Agent Skills
 
-Agent skills for making games with [Phaser 4](https://phaser.io). They give coding agents, such as Claude Code, Cursor and Codex, what they need to write Phaser 4 code that works: the exact API names, the traps, and the Phaser 3 habits which break Phaser 4 code.
+Coding agents know Phaser well. Phaser 3, mostly. Ask one for a glowing sprite and it'll happily write `sprite.preFX.addGlow()`, which isn't in Phaser 4.
 
-There's one skill for each part of Phaser, from Scenes and the Loader to physics, filters and World3D. Each is a `SKILL.md` in the [Agent Skills](https://agentskills.io) format, so the agent only loads the ones it needs for the task. They are checked against **Phaser 4.3.0**.
+These skills set them straight. They give agents such as Claude Code, Cursor and Codex the exact [Phaser 4](https://phaser.io) API names, and warn them off the Phaser 3 habits that break Phaser 4 code.
 
-## Installing them
+There's a skill for each part of Phaser, from Scenes and the Loader to physics, filters and World3D. Each one is a `SKILL.md` in the [Agent Skills](https://agentskills.io) format, so your agent only loads the ones it needs for the job (no reading the whole manual just to draw a rectangle). They're all checked against **Phaser 4.3.0**.
 
-With the [skills CLI](https://github.com/vercel-labs/skills), which works with Claude Code, Cursor, Codex and most other agents:
+## Get 'em installed
+
+The [skills CLI](https://github.com/vercel-labs/skills) installs them with one command, and works with Claude Code, Cursor, Codex and most other agents:
 
 ```bash
 npx skills add phaserjs/skills
 ```
 
-It asks which skills to install, and for which agents. To see the list first, add `--list`. To install one skill, add `--skill` and its name:
+It asks which skills you want, and for which agents. Wanna see the list first? Add `--list`. To install one skill, add `--skill` and its name:
 
 ```bash
 npx skills add phaserjs/skills --skill tweens
 ```
 
+Just the tweens, thanks.
+
 ### As a Claude Code plugin
+
+Two commands and you're in:
 
 ```bash
 claude plugin marketplace add phaserjs/skills
@@ -28,25 +34,37 @@ claude plugin marketplace add phaserjs/skills
 claude plugin install phaser@phaserjs
 ```
 
-Inside Claude Code, run the same commands with a `/` in front: `/plugin marketplace add phaserjs/skills`. The skills are then named `phaser:tweens`, `phaser:scenes` and so on.
+Inside Claude Code, run the same commands with a `/` in front, as in `/plugin marketplace add phaserjs/skills`. The skills then show up as `phaser:tweens`, `phaser:scenes` and so on.
+
+### As an Antigravity plugin
+
+One command installs the lot:
+
+```bash
+agy plugin install https://github.com/phaserjs/skills
+```
+
+Antigravity's `+` button under Skills & Rules only takes one skill folder at a time, so this is the way to get all of them at once. The plugin then shows up as Phaser Agent Skills in your list of plugins.
 
 ### From npm
 
-The skills also ship in the Phaser package, so after `npm install phaser` they're in `node_modules/phaser/skills/`. Copy the folders you want into your project's `.claude/skills/` folder, or point your agent at that folder.
+The skills also ship in the Phaser package, so after `npm install phaser` they're already waiting in `node_modules/phaser/skills/`. Copy the folders you want into your project's `.claude/skills/` folder, or point your agent at that folder.
 
-## Versions
+## Versions, kept in step
 
-Each skill's frontmatter has a `metadata.phaser-version`: the version of Phaser it was checked against. This repo is updated at each Phaser release, and each release is tagged, so to get the skills for a release, add its version:
+Each skill's frontmatter has a `metadata.phaser-version`, set to the version of Phaser it was checked against. We update this repo at every Phaser release and tag each one, so to get the skills for a particular release, add its version:
 
 ```bash
 npx skills add phaserjs/skills@v4.3.0
 ```
 
-Paths in the skills, such as `src/scene/SceneManager.js`, are in the Phaser package: `node_modules/phaser/` in your project, or the [Phaser repo](https://github.com/phaserjs/phaser) on GitHub.
+Handy when your game is pinned to one version of Phaser, and you'd rather your agent didn't get ideas from a newer one.
 
-## The skills
+Paths in the skills, such as `src/scene/SceneManager.js`, are in the Phaser package. You'll find them in `node_modules/phaser/` in your project, or in the [Phaser repo](https://github.com/phaserjs/phaser) on GitHub.
 
-Start with [phaser4-core](skills/phaser4-core/SKILL.md). It has the rules every piece of Phaser 4 code needs, and says which skill to load for each task.
+## Meet the skills
+
+New here? Start with [phaser4-core](skills/phaser4-core/SKILL.md). It has the rules every bit of Phaser 4 code needs, and tells your agent which skill to load for each task.
 
 <!-- skills:start -->
 
@@ -120,11 +138,11 @@ Start with [phaser4-core](skills/phaser4-core/SKILL.md). It has the rules every 
 
 <!-- skills:end -->
 
-## Changes and issues
+## Spotted a problem?
 
-The skills are written and tested in the [Phaser repo](https://github.com/phaserjs/phaser/tree/master/skills), alongside the engine, where a test checks every API name they use against Phaser's source. This repo is a copy of them, made at each release by `scripts/sync.mjs`.
+The skills are written and tested in the [Phaser repo](https://github.com/phaserjs/phaser/tree/master/skills), right next to the engine, where a test checks the API names they use against Phaser's source. This repo is a copy of them, made at each release by `scripts/sync.mjs`.
 
-So please send issues and pull requests to the [Phaser repo](https://github.com/phaserjs/phaser), not this one.
+So please send issues and pull requests to the [Phaser repo](https://github.com/phaserjs/phaser), not this one. A fix made here would go POOF at the next sync, which replaces the whole skills folder.
 
 ## License
 

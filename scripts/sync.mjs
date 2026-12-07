@@ -71,6 +71,18 @@ if (missing.length > 0)
     fail(`These skills aren't in the Phaser skills index: ${missing.join(', ')}`);
 }
 
+//  The Antigravity plugin manifest has the Phaser version too.
+
+const pluginPath = join(root, 'plugin.json');
+const plugin = readFileSync(pluginPath, 'utf8');
+
+if (!(/"version": "[^"]*"/).test(plugin))
+{
+    fail('No "version" in plugin.json');
+}
+
+writeFileSync(pluginPath, plugin.replace(/"version": "[^"]*"/, `"version": "${version}"`));
+
 const readmePath = join(root, 'README.md');
 let readme = readFileSync(readmePath, 'utf8');
 
@@ -100,7 +112,7 @@ console.log(`Copied ${names.length} skills from Phaser ${version}.`);
 console.log('');
 console.log('Check the diff, then:');
 console.log('');
-console.log('git add README.md skills');
+console.log('git add README.md plugin.json skills');
 console.log(`git commit -m "Skills for Phaser ${version}"`);
 console.log(`git tag v${version}`);
 console.log(`git push origin main v${version}`);

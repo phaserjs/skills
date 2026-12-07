@@ -1,0 +1,20 @@
+{
+    "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+    "name": "phaser",
+    "displayName": "Phaser Agent Skills",
+    "version": "4.3.0",
+    "description": "Agent skills for making games with Phaser 4. They give your agent the exact Phaser 4 API names, and warn it off the Phaser 3 habits that break Phaser 4 code.",
+    "suggestedPrompts": [
+        "Make a Phaser 4 platformer with Arcade Physics",
+        "Port this Phaser 3 game to Phaser 4",
+        "Add a glow filter to the player sprite"
+    ],
+    "author": {
+        "name": "Phaser Studio",
+        "url": "https://phaser.io"
+    },
+    "homepage": "https://github.com/phaserjs/skills",
+    "repository": "https://github.com/phaserjs/skills",
+    "license": "MIT",
+    "keywords": [ "phaser", "phaser4", "game", "gamedev", "html5", "webgl" ]
+}
