@@ -8,16 +8,16 @@ There's a skill for each part of Phaser, from Scenes and the Loader to physics, 
 
 ## Get 'em installed
 
-The [skills CLI](https://github.com/vercel-labs/skills) installs them with one command, and works with Claude Code, Cursor, Codex and most other agents:
+The [skills CLI](https://github.com/vercel-labs/skills) installs them from phaser.io with one command, and works with Claude Code, Cursor, Codex and most other agents:
 
 ```bash
-npx skills add phaserjs/skills
+npx skills add phaser.io
 ```
 
 It asks which skills you want, and for which agents. Wanna see the list first? Add `--list`. To install one skill, add `--skill` and its name:
 
 ```bash
-npx skills add phaserjs/skills --skill tweens
+npx skills add phaser.io --skill tweens
 ```
 
 Just the tweens, thanks.
@@ -52,10 +52,10 @@ The skills also ship in the Phaser package, so after `npm install phaser` they'r
 
 ## Versions, kept in step
 
-Each skill's frontmatter has a `metadata.phaser-version`, set to the version of Phaser it was checked against. We update this repo at every Phaser release and tag each one, so to get the skills for a particular release, add its version:
+Each skill's frontmatter has a `metadata.phaser-version`, set to the version of Phaser it was checked against. Every Phaser release gets its own copy of the skills on phaser.io, and a tag in this repo, so to get the skills for a particular release, add its version to the address:
 
 ```bash
-npx skills add phaserjs/skills@v4.3.0
+npx skills add https://phaser.io/skills/v4.3.0
 ```
 
 Handy when your game is pinned to one version of Phaser, and you'd rather your agent didn't get ideas from a newer one.
@@ -140,7 +140,7 @@ New here? Start with [phaser4-core](skills/phaser4-core/SKILL.md). It has the ru
 
 ## Spotted a problem?
 
-The skills are written and tested in the [Phaser repo](https://github.com/phaserjs/phaser/tree/master/skills), right next to the engine, where a test checks the API names they use against Phaser's source. This repo is a copy of them, made at each release by `scripts/sync.mjs`.
+The skills are written and tested in the [Phaser repo](https://github.com/phaserjs/phaser/tree/master/skills), right next to the engine, where a test checks the API names they use against Phaser's source. This repo is a copy of them, made at each release by `scripts/sync.mjs`, and phaser.io serves another.
 
 So please send issues and pull requests to the [Phaser repo](https://github.com/phaserjs/phaser), not this one. A fix made here would go POOF at the next sync, which replaces the whole skills folder.
 

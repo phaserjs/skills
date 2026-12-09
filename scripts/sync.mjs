@@ -92,7 +92,7 @@ readme = readme.replace(
 );
 
 readme = readme.replace(/\*\*Phaser \d+\.\d+\.\d+[^*]*\*\*/g, `**Phaser ${version}**`);
-readme = readme.replace(/phaserjs\/skills@v\d+\.\d+\.\d+[\w.-]*/g, `phaserjs/skills@v${version}`);
+readme = readme.replace(/phaser\.io\/skills\/v\d+\.\d+\.\d+[\w.-]*/g, `phaser.io/skills/v${version}`);
 
 writeFileSync(readmePath, readme);
 
